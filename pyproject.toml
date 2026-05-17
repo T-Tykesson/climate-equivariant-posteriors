@@ -46,6 +46,9 @@ dependencies = [
     "scikit-learn>=1.7.2",
     "torch-geometric>=2.7.0",
     "cfgrib>=0.9.15.1",
+    "segmentation-models-pytorch>=0.5.0",
+    "dask>=2026.3.0",
+    "healpy>=1.19.0",
 ]
 
 [project.optional-dependencies]
