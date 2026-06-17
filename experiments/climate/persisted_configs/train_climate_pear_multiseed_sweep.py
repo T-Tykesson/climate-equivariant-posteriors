@@ -31,19 +31,24 @@ import lib.data_factory as data_factory
 import lib.model_factory as model_factory
 
 N_SEEDS = int(os.environ.get("N_SEEDS", "5"))
-CLIMATE_MODEL_IDX = int(os.environ.get("CLIMATE_MODEL_IDX", "0"))
+N_MODELS = int(os.environ.get("N_MODELS", "15"))
+N_EPOCHS = int(os.environ.get("N_EPOCHS", "250"))
 
 
 def create_configs():
     return get_config_grid(
         lambda **x: dict(**x),
-        dict(seed=list(range(N_SEEDS))),
+        dict(
+            seed=list(range(N_SEEDS)),
+            climate_model_idx=list(range(N_MODELS)),
+        ),
     )
 
 
 def run(config):
     seed = config["seed"]
-    print(f"Training climate_model_idx={CLIMATE_MODEL_IDX}, seed={seed}")
+    climate_model_idx = config["climate_model_idx"]
+    print(f"Training climate_model_idx={climate_model_idx}, seed={seed}")
 
     data_factory.get_factory()
     data_factory.register_dataset(ClimatesetHPConfig, ClimatesetDataHP)
@@ -51,7 +56,7 @@ def run(config):
     mf.register(SwinHPClimatesetConfig, SwinHPClimateset)
 
     train_run = create_config(
-        ensemble_id=seed, epoch=200, climate_model_idx=CLIMATE_MODEL_IDX,
+        ensemble_id=seed, epoch=N_EPOCHS, climate_model_idx=climate_model_idx,
     )
     request_train_run(train_run)
     distributed_train([train_run])

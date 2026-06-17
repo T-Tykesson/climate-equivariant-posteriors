@@ -51,7 +51,7 @@ CLIMATE_MODELS = [
 
 def create_config(
     ensemble_id,
-    epoch=200, # previous was 200, find previous runs
+    epoch=250, # previous was 200, find previous runs
     batch_size=12,
     climate_model_idx=0,
     lr=2e-4 ,
@@ -139,7 +139,7 @@ def create_config(
         ),
         batch_size=batch_size,
         ensemble_id=ensemble_id,
-        _version=10,
+        _version=13,
     )
 
     train_eval = TrainEval(
@@ -156,7 +156,7 @@ def create_config(
         epochs=epoch,
         save_nth_epoch=1,
         keep_epoch_checkpoints=True,
-        keep_nth_epoch_checkpoints=20,
+        keep_nth_epoch_checkpoints=10,
         validate_nth_epoch=5,
         visualize_terminal=False,
     )
@@ -188,7 +188,7 @@ if __name__ == "__main__":
 
     print("Starting distributed training...")
     config = create_config(
-        ensemble_id=seed_idx, epoch=200, climate_model_idx=climate_model_idx
+        ensemble_id=seed_idx, epoch=250, climate_model_idx=climate_model_idx
     )
     request_train_run(config)
     distributed_train([config])
